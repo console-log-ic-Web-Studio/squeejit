@@ -1,0 +1,40 @@
+---
+/**
+ * Shared frame for the long-form policy pages (privacy, terms,
+ * shipping & returns). Same nav and footer as the home page; the page
+ * content comes in through the slot and is styled by `.prose-policy`
+ * in global.css.
+ */
+import BaseLayout from "./BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/product";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Shown under the heading, e.g. "December 2, 2026". */
+  updated: string;
+}
+
+const { title, description, updated } = Astro.props;
+---
+
+<BaseLayout title={`${title} | ${site.name}`} description={description}>
+  <Nav />
+
+  <main id="main" class="pt-20">
+    <article class="shell max-w-3xl py-16 lg:py-24">
+      <header>
+        <h1 class="text-4xl sm:text-5xl">{title}</h1>
+        <p class="mt-4 text-sm text-steel-500">Last updated {updated}</p>
+      </header>
+
+      <div class="prose-policy mt-10">
+        <slot />
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>
