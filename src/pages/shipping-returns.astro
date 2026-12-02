@@ -1,0 +1,50 @@
+---
+import PolicyLayout from "../layouts/PolicyLayout.astro";
+import { site } from "../data/product";
+---
+
+<PolicyLayout
+  title="Shipping & Returns"
+  description="How Squeejit orders ship and how the 30-day return policy works."
+  updated="December 2, 2026"
+>
+  <h2>Ordering</h2>
+  <p>
+    Orders are currently arranged directly with us by email or phone. Tell us
+    which setup you want (bottle, carrier or the bundle) and we'll confirm
+    availability, the total including shipping, and the delivery timeline
+    before you pay anything.
+  </p>
+
+  {/*
+    TODO(client): once checkout is live, replace the paragraph above with the
+    actual shipping regions, carrier, cost and handling time.
+  */}
+
+  <h2>Shipping</h2>
+  <ul>
+    <li>We currently ship within the United States.</li>
+    <li>
+      Shipping cost and estimated delivery time are confirmed with your order
+      before you pay.
+    </li>
+    <li>
+      If your order arrives damaged, email us a photo within a few days of
+      delivery and we'll send a replacement.
+    </li>
+  </ul>
+
+  <h2>30-day returns</h2>
+  <p>
+    If you're not happy with your Squeejit within 30 days of receiving it,
+    email or call us and we'll take care of it with a replacement or a
+    refund to your original payment method. No forms, no hoops.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Email <a href={`mailto:${site.email}`}>{site.email}</a> or
+    call <a href={`tel:${site.phoneHref}`}>{site.phone}</a>. We're a small
+    operation, so a real person answers.
+  </p>
+</PolicyLayout>

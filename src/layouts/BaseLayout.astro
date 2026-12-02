@@ -20,6 +20,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Runs before first paint. The reveal-on-scroll styles in global.css
+         only hide content under html.js, so a visitor without JavaScript
+         gets the whole page visible instead of blank sections. -->
+    <script is:inline>document.documentElement.classList.add("js");</script>
+
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -63,12 +68,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
     <slot />
 
-    <script>
-      // Reveal-on-scroll. Progressive enhancement: if IntersectionObserver
-      // is missing or JS fails, `.reveal` elements are made visible below.
-      const nodes = document.querySelectorAll<HTMLElement>(".reveal");
+    <!-- Reveal-on-scroll. Inline on purpose: the head script above hides
+         `.reveal` content, so the code that shows it again must not depend
+         on an external chunk that could fail to load. -->
+    <script is:inline>
+      (() => {
+        const nodes = document.querySelectorAll(".reveal");
 
-      if ("IntersectionObserver" in window) {
+        if (!("IntersectionObserver" in window)) {
+          nodes.forEach((n) => n.classList.add("is-visible"));
+          return;
+        }
+
         const io = new IntersectionObserver(
           (entries) => {
             for (const entry of entries) {
@@ -81,9 +92,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         );
 
         nodes.forEach((n) => io.observe(n));
-      } else {
-        nodes.forEach((n) => n.classList.add("is-visible"));
-      }
+      })();
     </script>
   </body>
 </html>

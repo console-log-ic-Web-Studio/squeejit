@@ -1,0 +1,65 @@
+---
+import PolicyLayout from "../layouts/PolicyLayout.astro";
+import { site } from "../data/product";
+---
+
+<PolicyLayout
+  title="Terms of Service"
+  description="The terms that apply when you use the Squeejit website or buy a Squeejit."
+  updated="December 2, 2026"
+>
+  <p>
+    These terms apply when you use this website or buy a Squeejit. They're
+    written in plain English on purpose. If anything here is unclear, ask us
+    before you order: <a href={`mailto:${site.email}`}>{site.email}</a>
+    or <a href={`tel:${site.phoneHref}`}>{site.phone}</a>.
+  </p>
+
+  <h2>Using the product</h2>
+  <p>
+    Squeejit is made for cleaning <strong>glass windshields</strong> on
+    off-highway vehicles. It is not intended for plastic windshields
+    (polycarbonate or acrylic), which scratch easily from grit trapped under
+    a scrubber or squeegee. Use it as described on the bottle and on this
+    site; we're not responsible for damage caused by use on materials it
+    isn't made for.
+  </p>
+
+  <h2>Orders and pricing</h2>
+  <p>
+    Orders are currently arranged directly by email or phone. We'll confirm
+    availability, the total price and delivery details with you before you
+    pay anything. Prices shown on the site can change until your order is
+    confirmed.
+  </p>
+
+  <h2>Returns</h2>
+  <p>
+    Every order comes with 30-day returns. The details live on the
+    <a href="/shipping-returns">Shipping &amp; Returns</a> page.
+  </p>
+
+  <h2>Our content</h2>
+  <p>
+    The Squeejit name, logo, photos and text on this site belong to Squeejit.
+    Please don't reuse them commercially without permission.
+  </p>
+
+  <h2>Warranties and liability</h2>
+  <p>
+    We stand behind the product, and the return policy above is how we make
+    things right. Beyond what the law requires, the site and product are
+    provided as-is, and our responsibility is limited to what you paid for
+    your order.
+  </p>
+
+  {/* TODO(client): confirm the governing-law state (where the business is
+      registered) and add a short governing-law clause here. */}
+
+  <h2>Changes</h2>
+  <p>
+    If these terms change, we'll update this page and the date at the top.
+    The version published when you placed your order is the one that applies
+    to it.
+  </p>
+</PolicyLayout>

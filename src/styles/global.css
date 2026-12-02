@@ -135,6 +135,48 @@
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.5vw), 0 100%);
   }
 
+  /* Long-form text on the policy pages (PolicyLayout slot content). */
+  .prose-policy h2 {
+    margin-top: 2.75rem;
+    font-size: 1.75rem;
+  }
+
+  .prose-policy p {
+    margin-top: 1rem;
+    line-height: 1.75;
+    color: var(--color-steel-400);
+  }
+
+  .prose-policy ul {
+    margin-top: 1rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+    color: var(--color-steel-400);
+  }
+
+  .prose-policy li {
+    margin-top: 0.5rem;
+    line-height: 1.75;
+  }
+
+  .prose-policy li::marker {
+    color: var(--color-brand-400);
+  }
+
+  .prose-policy a {
+    color: var(--color-brand-400);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .prose-policy a:hover {
+    color: var(--color-brand-300);
+  }
+
+  .prose-policy strong {
+    color: var(--color-steel-200);
+  }
+
   /* Skewed accent bar used behind headline fragments. */
   .slash {
     display: inline-block;
@@ -200,13 +242,16 @@
    Motion: reveal-on-scroll, wired up in BaseLayout
    ------------------------------------------------------------------ */
 @layer utilities {
-  .reveal {
+  /* The hidden state only applies under html.js, which an inline script in
+     BaseLayout sets before first paint. With JavaScript off or blocked the
+     class never appears, so every section renders visible. */
+  .js .reveal {
     opacity: 0;
     transform: translateY(1.5rem);
     transition: opacity 0.6s ease-out, transform 0.6s ease-out;
   }
 
-  .reveal.is-visible {
+  .js .reveal.is-visible {
     opacity: 1;
     transform: none;
   }
@@ -215,8 +260,8 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
-  .reveal,
-  .reveal.is-visible {
+  .js .reveal,
+  .js .reveal.is-visible {
     opacity: 1;
     transform: none;
     transition: none;
